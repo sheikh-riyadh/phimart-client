@@ -3,7 +3,8 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 const baseQueryWithReauth = async (args, api, extraOptions) => {
   const baseQuery = fetchBaseQuery({
-    baseUrl: `${import.meta.env.VITE_api_url}`,
+    /* baseUrl: `${import.meta.env.VITE_api_url}`, */
+    baseUrl: `https://phimart-dango-drf.vercel.app/api/`,
     credentials: "include",
   });
   const result = await baseQuery(args, api, extraOptions);
@@ -16,6 +17,6 @@ const baseQueryWithReauth = async (args, api, extraOptions) => {
 export const baseApi = createApi({
   reducerPath: "baseApi",
   baseQuery: baseQueryWithReauth,
-  tagTypes: [],
+  tagTypes: ['products'],
   endpoints: () => ({}),
 });
